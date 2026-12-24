@@ -1,0 +1,53 @@
+# Local course materials, submissions and generated files
+/work/
+*.zip
+*.pdf
+*.docx
+*.pptx
+*.mp4
+*.exe
+*.pyc
+__pycache__/
+.vscode/
+.idea/
+*.env
+*.key
+*.pem
+*.log
+*.o
+*.a
+*.dll
+*.so
+*.tmp
+*.bak
+/Assignments/work/
+/References/
+/Lecs/
+/BinomialPoissonNormal.*
+
+# Original files kept locally
+/Assignments/BinomialPoissonNormal.ipynb
+/Assignments/MonteCarloApplications.ipynb
+/Assignments/PSE - 2026Fall - Assignment - I.md
+/Assignments/PSE - 2026Fall - Assignment - II.md
+/Assignments/PSE - 2026Fall - Assignment - III.md
+/Assignments/PSE - 2026Fall - Assignment - IV.md
+/Assignments/PSE - 2026Fall - Assignment - V.md
+/Assignments/PSE - 2026Fall - Assignment - VI.md
+/Assignments/PSE - 2026Fall - Assignment - VII.md
+/Assignments/PSE - 2026Fall - Assignment - VIII.md
+/Assignments/SamplingFromDistributions.ipynb
+/Midterm-Review/00-review-outline.md
+/Midterm-Review/00-review-outline.zh-CN.md
+/Midterm-Review/01-core-concepts.md
+/Midterm-Review/01-core-concepts.zh-CN.md
+/Midterm-Review/02-complete-review.md
+/Midterm-Review/02-complete-review.zh-CN.md
+/Midterm-Review/03-core-practice.md
+/Midterm-Review/03-core-practice.zh-CN.md
+/Midterm-Review/04-complete-practice.md
+/Midterm-Review/04-complete-practice.zh-CN.md
+/Midterm-Review/05-core-practice-P08-P16-explanations.zh-CN.md
+/Assignments/assets/
+/Midterm-Review/source-materials/
+/Midterm-Review/source-assets/

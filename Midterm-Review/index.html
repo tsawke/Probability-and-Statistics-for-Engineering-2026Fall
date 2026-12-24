@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive midterm review for Probability and Statistics for Engineering: probability, random variables, and the central limit theorem.">
+  <meta name="theme-color" content="#183d35">
+  <title>Midterm Review | Probability &amp; Statistics for Engineering</title>
+  <style>
+    :root { color-scheme: light; --ink:#202e2b; --muted:#50645a; --paper:#faf9f3; --rule:#d6dfd5; --green:#25594c; --deep:#183d35; --warm:#a94f31; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    ::selection { background:#d6eade; color:#152f27; }
+    a { color:inherit; text-underline-offset:4px; }
+    a:focus-visible { outline:3px solid #bd6b46; outline-offset:5px; }
+    .skip { position:absolute; top:-100px; left:12px; background:#fff; padding:8px 12px; z-index:2; }
+    .skip:focus { top:12px; }
+    .container { width:min(1120px,calc(100% - 80px)); margin:auto; }
+    .top { background:var(--deep); color:#eff6ef; }
+    .top-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font:400 1.45rem/1.1 Georgia,serif; letter-spacing:-.025em; }
+    .brand small { display:block; margin-top:5px; font:650 .64rem/1.2 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#c5dbca; }
+    .top-label { font-size:.77rem; color:#d3e4d6; font-weight:650; }
+    .hero { padding:75px 0 64px; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:70px; align-items:end; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.025em; }
+    h1 { font-size:clamp(3.35rem,7vw,6rem); line-height:1.02; max-width:12ch; margin-bottom:25px; }
+    h1 span { color:var(--green); }
+    .intro { max-width:58ch; color:var(--muted); font-size:1.08rem; margin-bottom:27px; }
+    .start { display:inline-flex; align-items:center; gap:24px; background:var(--green); color:#fff; padding:13px 18px; min-height:48px; text-decoration:none; font-size:.9rem; font-weight:700; border-radius:5px; }
+    .start:hover { background:#173d32; }
+    .arrow { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; flex:none; }
+    .scope { padding:22px; background:#e5eee4; color:#204c3d; }
+    .scope h2 { font-family:inherit; font-size:.73rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; margin-bottom:14px; }
+    .scope strong { display:block; font:400 1.55rem/1.25 Georgia,serif; }
+    .scope p { margin:12px 0 0; font-size:.85rem; line-height:1.6; color:#405c4b; }
+    .chapters { padding:64px 0 80px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:baseline; gap:24px; margin-bottom:20px; }
+    .section-heading h2 { font-size:2.35rem; line-height:1.1; margin:0; }
+    .section-heading p { color:var(--muted); font-size:.83rem; margin:0; }
+    .chapter { display:grid; grid-template-columns:100px minmax(0,1fr) auto; gap:24px; align-items:center; padding:30px 8px; border-top:1px solid var(--rule); text-decoration:none; transition:background .16s ease; }
+    .chapter:last-child { border-bottom:1px solid var(--rule); }
+    .chapter:hover { background:#eef3eb; }
+    .chapter-number { color:var(--warm); font:400 2rem/1 Georgia,serif; }
+    .chapter-number span { display:block; margin-top:7px; color:#687b70; font:650 .66rem/1 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+    .chapter h3 { font-size:1.65rem; line-height:1.2; margin:0 0 7px; }
+    .chapter p { max-width:70ch; color:var(--muted); font-size:.91rem; margin:0; }
+    .open { display:flex; align-items:center; gap:12px; color:var(--green); font-size:.82rem; font-weight:700; white-space:nowrap; }
+    .practice-row { display:grid; grid-template-columns:100px minmax(0,1fr) auto; gap:24px; align-items:center; padding:30px 8px; border-top:1px solid var(--rule); }
+    .practice-row:last-child { border-bottom:1px solid var(--rule); }
+    .practice-row h3 { font-size:1.65rem; line-height:1.2; margin:0 0 7px; }
+    .practice-row p { max-width:70ch; color:var(--muted); font-size:.91rem; margin:0; }
+    .practice-links { display:flex; flex-wrap:wrap; gap:10px; }
+    .practice-links a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 14px; color:var(--green); border:1px solid #9db8a8; border-radius:5px; text-decoration:none; font-size:.86rem; font-weight:700; }
+    .practice-links a:hover { background:#e5eee4; }
+    footer { background:var(--deep); color:#e3eee5; padding:28px 0; }
+    .foot-inner { display:flex; justify-content:space-between; gap:20px; font-size:.8rem; }
+    .foot-inner p { margin:0; }
+    .foot-inner p:last-child { color:#c4d9ca; }
+    @media (max-width:700px) {
+      .container { width:calc(100% - 36px); }
+      .top-inner { min-height:70px; }
+      .top-label { max-width:10ch; text-align:right; line-height:1.35; }
+      .hero { padding:45px 0 40px; grid-template-columns:1fr; gap:32px; }
+      h1 { font-size:clamp(3rem,11vw,4.5rem); }
+      .intro { font-size:1rem; }
+      .scope { padding:18px; }
+      .chapters { padding:48px 0 56px; }
+      .section-heading { display:block; margin-bottom:24px; }
+      .section-heading h2 { font-size:2rem; margin-bottom:7px; }
+      .chapter { grid-template-columns:56px minmax(0,1fr); gap:14px; padding:23px 3px; }
+      .chapter-number { align-self:start; font-size:1.55rem; }
+      .chapter h3 { font-size:1.4rem; }
+      .open { grid-column:2; margin-top:0; }
+      .practice-row { grid-template-columns:56px minmax(0,1fr); gap:14px; padding:23px 3px; }
+      .practice-row h3 { font-size:1.4rem; }
+      .practice-links { grid-column:2; }
+      .foot-inner { display:block; }
+      .foot-inner p + p { margin-top:7px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .chapter { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#chapters">Skip to chapters</a>
+  <header class="top"><div class="container top-inner"><div class="brand">Probability &amp; Statistics<small>For Engineering</small></div><div class="top-label"><a href="#practice">Practice</a> · <a href="#chapters-zh" lang="zh-CN">中文复习</a></div></div></header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div><h1 id="page-title">Make sense of <span>uncertainty.</span></h1><p class="intro">Build your understanding of probability, random variables, and their distributions through guided explanations, worked examples, and interactive practice.</p><a class="start" href="Chapter1-Interactive.html">Start with Chapter 1 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
+      <aside class="scope"><h2>Midterm scope</h2><strong>Chapters 1–3</strong><p>Through Chapter 3, page 58, including the central limit theorem.</p></aside>
+    </section>
+    <section class="chapters" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading"><h2 id="practice-title">Practice questions</h2><p>Questions and solutions · 题目与解答</p></div>
+      <div class="practice-row"><div class="chapter-number" aria-hidden="true">01<span>Core</span></div><div><h3>Core practice / 精简版</h3><p>Representative assignment questions, true/false and fill-in practice. 精选代表题、判断题和填空题。</p></div><div class="practice-links"><a href="Practice-Core.html" lang="en">English</a><a href="Practice-Core.zh-CN.html" lang="zh-CN">中文</a></div></div>
+      <div class="practice-row"><div class="chapter-number" aria-hidden="true">02<span>Complete</span></div><div><h3>Complete practice / 完整版</h3><p>Assignments 1–4, lecture supplements and a timed practice exam. 全部作业、课件补充题和限时模拟题。</p></div><div class="practice-links"><a href="Practice-Complete.html" lang="en">English</a><a href="Practice-Complete.zh-CN.html" lang="zh-CN">中文</a></div></div>
+    </section>
+    <section class="chapters" id="chapters" aria-labelledby="chapters-title">
+      <div class="section-heading"><h2 id="chapters-title">Choose a chapter</h2><p>Three interactive study guides</p></div>
+      <a class="chapter" href="Chapter1-Interactive.html"><div class="chapter-number" aria-hidden="true">01<span>Chapter</span></div><div><h3>Probability foundations</h3><p>Events, counting, conditional probability, Bayes’ rule, and independence.</p></div><span class="open">Open chapter <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span></a>
+      <a class="chapter" href="Chapter2-Interactive.html"><div class="chapter-number" aria-hidden="true">02<span>Chapter</span></div><div><h3>Random variables</h3><p>Discrete and continuous distributions, expectation, variance, and transformations.</p></div><span class="open">Open chapter <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span></a>
+      <a class="chapter" href="Chapter3-Interactive.html"><div class="chapter-number" aria-hidden="true">03<span>Chapter</span></div><div><h3>Joint distributions and the CLT</h3><p>Joint and conditional distributions, covariance, sums, and the central limit theorem.</p></div><span class="open">Open chapter <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span></a>
+    </section>
+    <section class="chapters" id="chapters-zh" lang="zh-CN" aria-labelledby="chapters-zh-title">
+      <div class="section-heading"><h2 id="chapters-zh-title">中文复习页面</h2><p>对应三个章节，可展开查看原始课件和作业</p></div>
+      <a class="chapter" href="Chapter1-Interactive.zh-CN.html"><div class="chapter-number" aria-hidden="true">01<span>第一章</span></div><div><h3>概率基础</h3><p>事件、计数、条件概率、贝叶斯公式与独立性。</p></div><span class="open">打开中文页面 →</span></a>
+      <a class="chapter" href="Chapter2-Interactive.zh-CN.html"><div class="chapter-number" aria-hidden="true">02<span>第二章</span></div><div><h3>随机变量</h3><p>离散与连续分布、期望、方差与变量变换。</p></div><span class="open">打开中文页面 →</span></a>
+      <a class="chapter" href="Chapter3-Interactive.zh-CN.html"><div class="chapter-number" aria-hidden="true">03<span>第三章</span></div><div><h3>联合分布与中心极限定理</h3><p>联合与条件分布、协方差、随机变量的和与中心极限定理。</p></div><span class="open">打开中文页面 →</span></a>
+    </section>
+  </main>
+  <footer><div class="container foot-inner"><p>Probability &amp; Statistics for Engineering</p><p>Midterm review · Chapters 1–3</p></div></footer>
+</body>
+</html>
